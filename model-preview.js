@@ -17,7 +17,7 @@ function enhance(){
  if(!/^[a-z0-9-]+$/i.test(id))return;
  const p=window.SHOP?.products?.find(x=>x.id===id);
  const original=photo.getAttribute('src'),originalAlt=photo.alt;
- let tone='M01',view='front',request=0;
+ let tone=p?.defaultModel||'M01',view='front',request=0;
  const panel=document.createElement('section');panel.className='sls-preview';panel.setAttribute('aria-label','Model preview');
  function group(label,options,choose){
   const f=document.createElement('fieldset'),l=document.createElement('legend'),row=document.createElement('div');l.textContent=label;row.className='sls-options';f.append(l,row);
@@ -31,12 +31,12 @@ function enhance(){
   toneRow.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===tone)));
   viewRow.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===view)));
   const name=tones.find(t=>t[0]===tone)[1],label=name+' model · '+view+' view';
-  photo.src=original;photo.alt=originalAlt;photo.classList.remove('sls-model-photo');
+  photo.src=original;photo.alt=originalAlt;photo.classList.remove('sls-model-photo');if(p?.defaultModel)photo.style.visibility='hidden';
   status.textContent='Loading '+label+'…';
   const path=p?.modelImages?.[tone]?.[view]||'images/products/'+id+'/'+tone+'-'+view+'.webp';
   const probe=new Image();
-  probe.onload=()=>{if(token!==request)return;photo.src=path;photo.alt=(p?.name||id)+' — '+label;photo.classList.add('sls-model-photo');status.textContent=label+' · Styled model preview';};
-  probe.onerror=()=>{if(token!==request)return;status.textContent=label+' not available yet. Showing the catalogue illustration instead.';};
+  probe.onload=()=>{if(token!==request)return;photo.style.visibility='visible';photo.src=path;photo.alt=(p?.name||id)+' — '+label;photo.classList.add('sls-model-photo');status.textContent=label+' · Styled model preview';};
+  probe.onerror=()=>{if(token!==request)return;status.textContent=label+' not available yet.'+(p?.defaultModel?' Choose another model or view.':' Showing the catalogue illustration instead.');};
   probe.src=path;
  }
  render();
