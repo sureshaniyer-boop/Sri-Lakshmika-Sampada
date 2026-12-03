@@ -76,6 +76,14 @@ jobs:
             mkdir -p _site/images/products
             cp -a images/products/. _site/images/products/
           fi
+          # Publish Royal Gold only when both approved model photographs are present.
+          if [ -s _site/images/products/EL-003/M03-front.webp ] && [ -s _site/images/products/EL-003/M03-back.webp ]; then
+            test -s _site/products.js
+            cat >> _site/products.js <<'ROYAL_GOLD'
+          ;if (!window.SHOP.products.some(p=>p.id==='EL-003')) window.SHOP.products.push({id:'EL-003',name:'Royal Gold',category:'elegance',image:'images/products/EL-003/M03-front.webp',color:'Royal Gold',material:'Aari blouse material',price:null,status:'Styled model preview',defaultModel:'M03'});
+          ROYAL_GOLD
+            node --check _site/products.js
+          fi
           grep -q 'id="modalBody"' _site/index.html
           sed -i 's|</body>|<script defer src="model-preview.js"></script></body>|' _site/index.html
           grep -q 'src="model-preview.js"' _site/index.html
