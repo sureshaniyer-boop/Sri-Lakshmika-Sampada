@@ -76,19 +76,13 @@ jobs:
             mkdir -p _site/images/products
             cp -a images/products/. _site/images/products/
           fi
-          # Replace the EL-001 sample only when all six approved previews exist.
-          royal_red_ready=true
+          # Use the maintained catalogue source instead of the archived sample metadata.
+          cp products.js _site/products.js
           for model in M01 M02 M03; do
             for view in front back; do
-              test -s "_site/images/products/EL-001/${model}-${view}.webp" || royal_red_ready=false
+              test -s "_site/images/products/EL-001/${model}-${view}.webp"
             done
           done
-          if [ "$royal_red_ready" = true ]; then
-            cat >> _site/products.js <<'ROYAL_RED'
-          ;{const p=window.SHOP.products.find(p=>p.id==='EL-001');if(p)Object.assign(p,{name:'Royal Red',color:'Royal Red',category:'elegance',image:'images/products/EL-001/M01-front.webp',material:'Aari blouse material',price:80,status:'Stock Available',stock:'Stock Available',defaultModel:'M01'});}
-          ROYAL_RED
-            node --check _site/products.js
-          fi
           # Publish Royal Gold only when both approved model photographs are present.
           if [ -s _site/images/products/EL-003/M03-front.webp ] && [ -s _site/images/products/EL-003/M03-back.webp ]; then
             test -s _site/products.js
@@ -97,6 +91,9 @@ jobs:
           ROYAL_GOLD
             node --check _site/products.js
           fi
+          node -e 'global.window={};require("./_site/products.js");const p=window.SHOP.products.find(p=>p.id==="EL-001");if(!p||p.name!=="Royal Red"||p.price!==80||p.stock!=="Stock Available"||p.image!=="images/products/EL-001/M01-front.webp")throw Error("Royal Red catalogue validation failed");console.log("Royal Red catalogue verified");'
+          # Version script URLs to prevent browsers reusing archived catalogue data.
+          sed -i "s|products.js|products.js?v=$GITHUB_SHA|g" _site/index.html
           grep -q 'id="modalBody"' _site/index.html
           sed -i 's|</body>|<script defer src="model-preview.js"></script></body>|' _site/index.html
           grep -q 'src="model-preview.js"' _site/index.html
