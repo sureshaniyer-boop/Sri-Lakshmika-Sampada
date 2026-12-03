@@ -76,6 +76,19 @@ jobs:
             mkdir -p _site/images/products
             cp -a images/products/. _site/images/products/
           fi
+          # Replace the EL-001 sample only when all six approved previews exist.
+          royal_red_ready=true
+          for model in M01 M02 M03; do
+            for view in front back; do
+              test -s "_site/images/products/EL-001/${model}-${view}.webp" || royal_red_ready=false
+            done
+          done
+          if [ "$royal_red_ready" = true ]; then
+            cat >> _site/products.js <<'ROYAL_RED'
+          ;{const p=window.SHOP.products.find(p=>p.id==='EL-001');if(p)Object.assign(p,{name:'Royal Red',color:'Royal Red',category:'elegance',image:'images/products/EL-001/M01-front.webp',material:'Aari blouse material',price:80,status:'Stock Available',stock:'Stock Available',defaultModel:'M01'});}
+          ROYAL_RED
+            node --check _site/products.js
+          fi
           # Publish Royal Gold only when both approved model photographs are present.
           if [ -s _site/images/products/EL-003/M03-front.webp ] && [ -s _site/images/products/EL-003/M03-back.webp ]; then
             test -s _site/products.js
