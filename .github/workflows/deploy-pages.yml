@@ -68,6 +68,17 @@ jobs:
           cat hero-desktop-fix.css >> _site/styles.css
           grep -q '.hero-model-photo picture > img' _site/styles.css || { echo "::error::Correct portrait selector missing"; exit 1; }
           grep -q 'min-width: 801px' _site/styles.css || { echo "::error::Desktop breakpoint missing"; exit 1; }
+          # Overlay product model previews without replacing the approved homepage.
+          test -s model-preview.js
+          node --check model-preview.js
+          cp model-preview.js _site/
+          if [ -d images/products ]; then
+            mkdir -p _site/images/products
+            cp -a images/products/. _site/images/products/
+          fi
+          grep -q 'id="modalBody"' _site/index.html
+          sed -i 's|</body>|<script defer src="model-preview.js"></script></body>|' _site/index.html
+          grep -q 'src="model-preview.js"' _site/index.html
           echo "Publishing original website and model assets with latest responsive portrait CSS"
           ls -lh _site/assets/
       - name: Configure Pages
