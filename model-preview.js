@@ -26,6 +26,7 @@ function enhance(){
  const toneRow=group('Choose model skin tone',tones,v=>tone=v),viewRow=group('Choose blouse view',views,v=>view=v);
  const status=document.createElement('p');status.className='sls-preview-status';status.setAttribute('role','status');panel.append(status);
  const dl=info.querySelector('dl');info.insertBefore(panel,dl||info.querySelector('button')||null);
+ if(p?.stock){const fields=info.querySelectorAll('dt');for(const field of fields){if(/^(stock|availability)$/i.test(field.textContent.trim())&&field.nextElementSibling?.tagName==='DD'){field.nextElementSibling.textContent=p.stock;field.nextElementSibling.style.color='#237544';}}const description=info.querySelector('h2 + p');if(description)description.textContent='Styled model preview of the Aari blouse material. Enquire to confirm fabric details, stitching and delivery.';}
  function render(){
   const token=++request;
   toneRow.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===tone)));
