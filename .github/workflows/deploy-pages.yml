@@ -67,6 +67,8 @@ jobs:
           # override after the original and previous CSS. Keep mobile unchanged.
           test -s hero-desktop-fix.css || { echo "::error::Desktop hero fix missing"; exit 1; }
           cat hero-desktop-fix.css >> _site/styles.css
+          # Keep catalogue photos unobstructed on mobile; retain stock information in details.
+          printf '\n@media (max-width: 767px) { .product-label { display: none !important; } }\n' >> _site/styles.css
           grep -q '.hero-model-photo picture > img' _site/styles.css || { echo "::error::Correct portrait selector missing"; exit 1; }
           grep -q 'min-width: 801px' _site/styles.css || { echo "::error::Desktop breakpoint missing"; exit 1; }
           # Overlay product model previews without replacing the approved homepage.
@@ -94,7 +96,7 @@ jobs:
           fi
           node -e 'global.window={};require("./_site/products.js");const p=window.SHOP.products.find(p=>p.id==="EL-001");if(!p||p.name!=="Royal Red"||p.price!==80||p.stock!=="Stock Available"||p.image!=="images/products/EL-001/M01-front.webp")throw Error("Royal Red catalogue validation failed");console.log("Royal Red catalogue verified");'
           # Version script URLs to prevent browsers reusing archived catalogue data.
-          sed -i "s|products.js|products.js?v=$GITHUB_SHA|g" _site/index.html
+          sed -i "s|products.js|products.js?v=$GITHUB_SHA|g; s|styles.css|styles.css?v=$GITHUB_SHA|g" _site/index.html
           grep -q 'id="modalBody"' _site/index.html
           sed -i 's|</body>|<script defer src="model-preview.js"></script></body>|' _site/index.html
           grep -q 'src="model-preview.js"' _site/index.html
