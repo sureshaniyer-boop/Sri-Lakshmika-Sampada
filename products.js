@@ -11,7 +11,7 @@ window.SHOP = {
   {id:'ready',name:'Ready-to-Wear Elegance',sub:'Beautifully stitched, effortlessly yours',range:'RM79 – RM299+',tag:'Convenience & style',image:'images/collection-06.svg'}
  ],
  products:[
-  {id:'EL-001',name:'Rose Petal Aari',category:'elegance',image:'images/collection-01.svg',color:'Rose pink',material:'Illustrative design',price:null,status:'Sample preview'},
+  {id:'EL-001',name:'Royal Red',category:'elegance',image:'images/products/EL-001/M01-front.webp',color:'Royal Red',material:'Aari blouse material',price:80,status:'Stock Available',stock:'Stock Available',defaultModel:'M01'},
   {id:'EL-002',name:'Sage Bloom Aari',category:'elegance',image:'images/collection-02.svg',color:'Sage green',material:'Illustrative design',price:null,status:'Sample preview'},
   {id:'PE-001',name:'Regal Wine Motif',category:'premium',image:'images/collection-03.svg',color:'Wine',material:'Illustrative design',price:null,status:'Sample preview'},
   {id:'PE-002',name:'Midnight Zari',category:'premium',image:'images/collection-04.svg',color:'Midnight blue',material:'Illustrative design',price:null,status:'Sample preview'},
