@@ -1,0 +1,11 @@
+{
+  "incoming_folder_id": "REPLACE_WITH_PRIVATE_INCOMING_FOLDER_ID",
+  "models": {
+    "M01-front": "REPLACE_M01_FRONT_ID",
+    "M01-back": "REPLACE_M01_BACK_ID",
+    "M02-front": "REPLACE_M02_FRONT_ID",
+    "M02-back": "REPLACE_M02_BACK_ID",
+    "M03-front": "REPLACE_M03_FRONT_ID",
+    "M03-back": "REPLACE_M03_BACK_ID"
+  }
+}
