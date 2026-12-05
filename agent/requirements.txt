@@ -1,0 +1,4 @@
+google-auth>=2,<3
+google-api-python-client>=2,<3
+Pillow>=10,<13
+requests>=2,<3
